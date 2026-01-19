@@ -55,8 +55,8 @@ function initializeSummaryUI() {
   updateGreeting("greetingUser", "theUser");
   markCurrentPage();
   adjustSideBar();
+  adjustHeaderForUser();
   ifGuestShowDropdownHelp();
-  adjustInitialAfterLogin();
   findToDoAmount();
   findDoneAmount();
   findUrgentTasksAmount();
@@ -66,7 +66,6 @@ function initializeSummaryUI() {
   findOverallTasksAmount();
   adjustHelpForMobile();
   window.addEventListener("resize", adjustHelpForMobile);
-  displayLegalNoticeAndPrivacyPolicy();
 }
 
 

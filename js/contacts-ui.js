@@ -42,13 +42,13 @@ async function initializeContactsPage() {
     markCurrentPage();
     ifGuestShowDropdownHelp();
     await putFirstIdForTasksAndContacts("contactId");
-    adjustInitialAfterLogin();
+    adjustHeaderForUser();
     await renderContacts();
     findUserEmail();
     adjustHelpForMobile();
     handleResizeView();
     window.addEventListener("resize", adjustHelpForMobile);
-    displayLegalNoticeAndPrivacyPolicy();
+    adjustSideBar();
   } catch (error) {
     console.log("Error in initializeContactsPage()", error);
   }
@@ -91,7 +91,6 @@ function showNoContactsMessage() {
  */
 async function displayContactsByAlphabet() {
   contactsArray = [];
-  // saveBasicContacts();
   await saveContactsToArray();
   if (contactsArray.length === 0) {
     showNoContactsMessage();

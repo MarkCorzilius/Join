@@ -10,7 +10,6 @@ function renderTaskDialog() {
   overlay.innerHTML += tasksDialogTemplate();
 }
 
-
 /**
  * Returns an HTML string with an icon image based on the task's category.
  *
@@ -27,7 +26,6 @@ function renderCategory(task) {
       return "";
   }
 }
-
 
 /**
  * Returns the file path to the priority icon image based on the task's priority level.
@@ -46,7 +44,6 @@ function renderPriorityIcon(task) {
   }
 }
 
-
 /**
  * Calculates and returns the number of subtasks in a given task.
  *
@@ -58,7 +55,6 @@ function renderSubtasksAmount(task) {
   const amount = subtasks ? Object.keys(subtasks).length : 0;
   return amount;
 }
-
 
 /**
  * Renders HTML for contact initials related to a task.
@@ -73,7 +69,6 @@ async function renderInitials(task) {
   return contactsHTML;
 }
 
-
 /**
  * Renders HTML for a subset of contact initials with background images.
  * @param {Array} contacts - Array of contact objects with `initial` and `bg` properties.
@@ -82,7 +77,7 @@ async function renderInitials(task) {
 function renderContacts(contacts) {
   let templateHTML = "";
   if (!contacts) return templateHTML;
-  const end = Math.min((contactsStart + contactsOffset), contacts.length);
+  const end = Math.min(contactsStart + contactsOffset, contacts.length);
   for (let i = 0; i < end; i++) {
     const contact = contacts[i];
     templateHTML += `<div class="contact-initial" style="background-image: url('${contact.bg}'); background-size: cover; background-position: center;">
@@ -92,7 +87,6 @@ function renderContacts(contacts) {
   return templateHTML;
 }
 
-
 /**
  * Displays a bubble indicating the number of remaining contacts not shown.
  * @param {Array} contacts - Array of contact objects.
@@ -101,13 +95,13 @@ function renderContacts(contacts) {
 function showContactsBubble(contacts, id) {
   if (!contacts || !id) return;
   const container = document.getElementById(`contactsAssigned${id}`);
-  const contactsLeft = contacts.length - (contactsStart + contactsOffset);
+  const contactsLeft = contacts.length - 1 - (contactsStart + contactsOffset);
   const remainingCount = Math.max(contactsLeft, 0);
-  const existingBubble = container.querySelector('#moreContactsBubble');
+  const existingBubble = container.querySelector("#moreContactsBubble");
   if (existingBubble) {
     existingBubble.remove();
   }
   if (remainingCount > 0) {
-    container.insertAdjacentHTML('beforeend', generateMoreContactsBubble(remainingCount, 'board-task-bubble'));
+    container.insertAdjacentHTML("beforeend", generateMoreContactsBubble(remainingCount, "board-task-bubble"));
   }
 }

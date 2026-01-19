@@ -53,16 +53,16 @@ async function initializePageStructure() {
  * - Shows dropdown help if the user is a guest.
  * - Adjusts the UI or data based on the initial login state.
  * - Ensures the first ID for tasks and contacts is set in the backend/storage.
- * - Displays the legal notice and privacy policy.
+ * - Displays sidebar.
  * 
  * This function is asynchronous because it awaits the completion of setting initial IDs.
  */
 async function prepareBoardEnvironment() {
   markCurrentPage();
   ifGuestShowDropdownHelp();
-  adjustInitialAfterLogin();
+  adjustHeaderForUser();
   await putFirstIdForTasksAndContacts("taskId")
-  displayLegalNoticeAndPrivacyPolicy();
+  adjustSideBar();
 }
 
 
@@ -82,6 +82,17 @@ async function loadBoardTasks() {
   adjustHelpForMobile();
   window.addEventListener("resize", adjustHelpForMobile);
   checkIfMobileLayout();
+}
+
+
+/**
+ * handles all function for resize event.
+ */
+function boardOnResize() {
+  checkIfMobileLayout()
+  ifMobileAddTaskLayout()
+  adjustSideBar()
+  adjustHeaderForUser()
 }
 
 
